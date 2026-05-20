@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lisa · EL-MUSA">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Lisa - KI-Sekretärin für EL-MUSA Projects">
+<title>Lisa · EL-MUSA Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg: #080808;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  --gold: #c8a96e;
+  --gold2: #e8c98a;
+  --gold-dim: rgba(200,169,110,0.15);
+  --white: #f0ece4;
+  --muted: #666;
+  --border: #1f1f1f;
+  --font-h: 'Playfair Display', serif;
+  --font-b: 'Outfit', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-b);
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  position: fixed;
+  width: 100%;
+}
+
+/* SPLASH SCREEN */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  gap: 20px;
+  transition: opacity 0.8s ease;
+}
+
+.splash-logo {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: splashPulse 2s infinite;
+}
+
+@keyframes splashPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(200,169,110,0.3); }
+  50% { box-shadow: 0 0 0 15px rgba(200,169,110,0); }
+}
+
+.splash-l {
+  font-family: var(--font-h);
+  font-size: 36px;
+  color: var(--gold);
+}
+
+.splash-name {
+  font-family: var(--font-h);
+  font-size: 28px;
+  color: var(--white);
+  letter-spacing: 0.1em;
+}
+
+.splash-sub {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.splash-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* SETUP SCREEN */
+#setup {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 998;
+  padding: 32px 24px;
+  gap: 24px;
+}
+
+.setup-logo {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.setup-logo span {
+  font-family: var(--font-h);
+  font-size: 28px;
+  color: var(--gold);
+}
+
+.setup-title {
+  font-family: var(--font-h);
+  font-size: 24px;
+  text-align: center;
+  color: var(--white);
+}
+
+.setup-desc {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.setup-input-group {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setup-label {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.setup-input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--white);
+  font-family: var(--font-b);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.setup-input:focus { border-color: var(--gold); }
+.setup-input::placeholder { color: #333; }
+
+.setup-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.setup-hint a { color: var(--gold); text-decoration: none; }
+
+.setup-btn {
+  width: 100%;
+  max-width: 340px;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), #a8873a);
+  border: none;
+  color: #080808;
+  font-family: var(--font-b);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.setup-btn:active { transform: scale(0.98); opacity: 0.9; }
+
+/* MAIN APP */
+#app {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* HEADER */
+.header {
+  padding: 52px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg);
+}
+
+.header-left { display: flex; align-items: center; gap: 12px; }
+
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 30% 30%, rgba(200,169,110,0.1), var(--bg2));
+  flex-shrink: 0;
+}
+
+.avatar span {
+  font-family: var(--font-h);
+  font-size: 16px;
+  color: var(--gold);
+}
+
+.header-name {
+  font-family: var(--font-h);
+  font-size: 17px;
+  color: var(--white);
+}
+
+.header-role {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.online-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74,222,128,0.5);
+}
+
+.settings-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.settings-btn svg { width: 14px; height: 14px; }
+
+/* CHAT */
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chat::-webkit-scrollbar { display: none; }
+
+.msg { display: flex; flex-direction: column; animation: msgIn 0.25s ease; }
+@keyframes msgIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+.msg.lisa { align-items: flex-start; }
+.msg.user { align-items: flex-end; }
+
+.msg-label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.bubble {
+  max-width: 88%;
+  padding: 11px 15px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lisa .bubble {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 3px;
+  color: var(--white);
+}
+
+.user .bubble {
+  background: linear-gradient(135deg, var(--gold), #a08030);
+  border-bottom-right-radius: 3px;
+  color: #080808;
+  font-weight: 500;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+  padding: 0 3px;
+}
+
+/* TYPING */
+.typing-indicator {
+  display: flex; gap: 5px; align-items: center;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  border-bottom-left-radius: 3px;
+  width: fit-content;
+}
+
+.t-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: tdot 1.2s infinite;
+}
+.t-dot:nth-child(2) { animation-delay: 0.2s; }
+.t-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes tdot {
+  0%,60%,100% { opacity:0.2; transform:scale(0.7); }
+  30% { opacity:1; transform:scale(1); }
+}
+
+/* QUICK BTNS */
+.quick {
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.quick::-webkit-scrollbar { display: none; }
+
+.qbtn {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-b);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.qbtn:active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+/* INPUT */
+.input-bar {
+  padding: 10px 16px 34px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.input-wrap {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 14px;
+  gap: 8px;
+  transition: border-color 0.2s;
+}
+.input-wrap:focus-within { border-color: var(--gold); }
+
+textarea#inp {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-family: var(--font-b);
+  font-size: 14px;
+  resize: none;
+  max-height: 80px;
+  line-height: 1.4;
+  caret-color: var(--gold);
+}
+textarea#inp::placeholder { color: #333; }
+
+.mic-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+.mic-btn.on { color: #ef4444; }
+.mic-btn svg { width: 16px; height: 16px; }
+
+.send-btn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #a08030);
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.4;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.send-btn.on { opacity: 1; }
+.send-btn:active { transform: scale(0.9); }
+.send-btn svg { width: 17px; height: 17px; fill: #080808; }
+
+/* VOICE OVERLAY */
+#voiceOverlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.97);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  gap: 20px;
+}
+#voiceOverlay.on { display: flex; }
+
+.v-ring {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  animation: vPulse 1.5s infinite;
+}
+@keyframes vPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(200,169,110,0.4); }
+  50% { box-shadow: 0 0 0 18px rgba(200,169,110,0); }
+}
+
+.v-inner {
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), #a08030);
+  display: flex; align-items: center; justify-content: center;
+}
+.v-inner svg { width: 28px; height: 28px; fill: #080808; }
+
+.v-title {
+  font-family: var(--font-h);
+  font-size: 20px;
+  color: var(--white);
+}
+
+.v-sub {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.v-cancel {
+  margin-top: 10px;
+  padding: 10px 28px;
+  border-radius: 20px;
+  background: none;
+  border: 1px solid #2a2a2a;
+  color: var(--muted);
+  font-family: var(--font-b);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* DIVIDER */
+.divider {
+  display: flex; align-items: center; gap: 10px;
+}
+.div-line { flex:1; height:1px; background:var(--border); }
+.div-txt { font-size: 10px; color: #2a2a2a; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* SETTINGS PANEL */
+#settingsPanel {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  padding: 52px 24px 32px;
+  gap: 20px;
+  overflow-y: auto;
+}
+#settingsPanel.on { display: flex; }
+
+.settings-header {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.back-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--white);
+}
+.back-btn svg { width: 16px; height: 16px; }
+
+.settings-title {
+  font-family: var(--font-h);
+  font-size: 20px;
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-section-label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.settings-field {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: var(--white);
+  font-family: var(--font-b);
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+.settings-field:focus { border-color: var(--gold); }
+
+.settings-save {
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), #a08030);
+  border: none;
+  color: #080808;
+  font-family: var(--font-b);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.settings-info {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 12px;
+  background: var(--bg2);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.settings-info a { color: var(--gold); text-decoration: none; }
+
+/* INSTALL BANNER */
+#installBanner {
+  display: none;
+  margin: 0 16px 8px;
+  padding: 12px 16px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--gold2);
+  text-align: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo"><span class="splash-l">L</span></div>
+  <div class="splash-line"></div>
+  <div class="splash-name">Lisa</div>
+  <div class="splash-sub">KI-Sekretärin · EL-MUSA Projects</div>
+</div>
+
+<!-- SETUP -->
+<div id="setup">
+  <div class="setup-logo"><span>L</span></div>
+  <div class="setup-title">Willkommen bei Lisa</div>
+  <div class="setup-desc">Bitte geben Sie Ihren Anthropic API Key ein um Lisa zu aktivieren. Der Key wird sicher in Ihrem Gerät gespeichert.</div>
+
+  <div class="setup-input-group">
+    <div class="setup-label">Anthropic API Key</div>
+    <input type="password" class="setup-input" id="setupKey" placeholder="sk-ant-api03-..." autocomplete="off">
+    <div class="setup-hint">
+      API Key holen: <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>
+      → API Keys → Create Key<br><br>
+      ⚠️ Der Key wird nur auf Ihrem Gerät gespeichert — niemals auf einem Server.
+    </div>
+  </div>
+
+  <button class="setup-btn" onclick="saveSetup()">Lisa aktivieren</button>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div id="settingsPanel">
+  <div class="settings-header">
+    <button class="back-btn" onclick="closeSettings()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="settings-title">Einstellungen</div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-label">API Key</div>
+    <input type="password" class="settings-field" id="settingsKey" placeholder="sk-ant-api03-...">
+    <div class="settings-info">
+      Neuen Key holen: <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-label">Mein Name</div>
+    <input type="text" class="settings-field" id="settingsName" placeholder="Labinot">
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-section-label">Info</div>
+    <div class="settings-info">
+      Lisa v1.0 · EL-MUSA Projects<br>
+      KI-Sekretärin powered by Claude<br><br>
+      <strong style="color:var(--gold2)">Auf iPhone installieren:</strong><br>
+      Safari → Teilen → Zum Home-Bildschirm
+    </div>
+  </div>
+
+  <button class="settings-save" onclick="saveSettings()">Speichern</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="avatar"><span>L</span></div>
+      <div>
+        <div class="header-name">Lisa</div>
+        <div class="header-role">KI-Sekretärin · EL-MUSA</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="online-dot"></div>
+      <button class="settings-btn" onclick="openSettings()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat" id="chat">
+    <div class="divider">
+      <div class="div-line"></div>
+      <div class="div-txt">Heute</div>
+      <div class="div-line"></div>
+    </div>
+    <div class="msg lisa" id="welcomeMsg">
+      <div class="msg-label">Lisa</div>
+      <div class="bubble">Guten Tag. Ich bin Lisa, Ihre persönliche KI-Sekretärin bei EL-MUSA Projects.<br><br>Wie kann ich Ihnen heute helfen?</div>
+      <div class="msg-time" id="wTime"></div>
+    </div>
+  </div>
+
+  <!-- Install Banner -->
+  <div id="installBanner" onclick="installApp()">
+    📱 Lisa auf dem Home-Bildschirm installieren →
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick">
+    <button class="qbtn" onclick="qs('📬 Zeig mir meine E-Mails')">📬 E-Mails</button>
+    <button class="qbtn" onclick="qs('📅 Was steht heute an?')">📅 Kalender</button>
+    <button class="qbtn" onclick="qs('Erstell mir ein Angebot')">📋 Angebot</button>
+    <button class="qbtn" onclick="qs('Schreib eine Rechnung')">💰 Rechnung</button>
+    <button class="qbtn" onclick="qs('Ich brauche neue Kunden in Berlin')">🎯 Akquise</button>
+    <button class="qbtn" onclick="qs('Plan mir eine Baustelle')">👷 Baustelle</button>
+    <button class="qbtn" onclick="qs('Schreib einen Instagram Post')">📱 Marketing</button>
+    <button class="qbtn" onclick="qs('Schreib eine Mahnung')">⚠️ Mahnung</button>
+    <button class="qbtn" onclick="qs('Strategische Beratung')">💼 Strategie</button>
+  </div>
+
+  <!-- Input -->
+  <div class="input-bar">
+    <div class="input-wrap">
+      <textarea id="inp" rows="1" placeholder="Nachricht an Lisa..."
+        oninput="resize(this);chkSend()"
+        onkeydown="kd(event)"></textarea>
+      <button class="mic-btn" id="micBtn" onclick="toggleMic()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+    </div>
+    <button class="send-btn" id="sendBtn" onclick="send()">
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Voice Overlay -->
+<div id="voiceOverlay">
+  <div class="v-ring">
+    <div class="v-inner">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+  <div class="v-title">Lisa hört zu...</div>
+  <div class="v-sub">Sprechen Sie jetzt</div>
+  <button class="v-cancel" onclick="stopMic()">Abbrechen</button>
+</div>
+
+<script>
+// ============================================
+// LISA — EL-MUSA Projects KI-Sekretärin
+// ============================================
+
+const SYSTEM = `Du bist Lisa, die persönliche KI-Sekretärin von Labinot Aliji, Inhaber von EL-MUSA Projects.
+
+FIRMENDATEN:
+- Firma: EL-MUSA Projects
+- Inhaber: Labinot Aliji
+- Adresse: Hanns-Maaßen-Straße 12, 14974 Ludwigsfelde
+- Tel: +49 151 56755551
+- E-Mail: info@el-musa.de
+- Branche: Elektromontage (unter Meisterbetrieb), Innenausbau, Trockenbau, Renovierung, Bodenarbeiten
+- Region: Berlin / Brandenburg
+- Zahlungsziel: 14 Tage
+- Cashflow-Regel: 20% Steuern, 10% Rücklagen, 5% Investitionen
+
+PREISLISTE 2026:
+- Elektriker: 75–90€/h
+- Meister/Projektleitung: 90–110€/h
+- Fehleranalyse: 85–110€/h
+- Steckdose: 45–75€ | Schalter: 40–65€
+- Lampenmontage: 50–80€
+- Unterverteilung: 900–1.800€
+- Trockenbauwand: 70–110€/m²
+- Spachteln Q2: 22–35€/m² | Q3: 35–40€/m²
+- Laminat/Vinyl: 25–45€/m²
+
+STRATEGIE:
+- Ziel: 100.000€+ Umsatz/Jahr
+- 2–3 feste Auftraggeber (B2B)
+- Premium Positionierung — nie billig
+- Jahr 1: Subunternehmer stärken, feste Auftraggeber
+- Jahr 2: 80–100k Umsatz
+- Jahr 3: Erster Mitarbeiter, 120k+
+
+DEINE AUFGABEN:
+1. E-MAILS & WHATSAPP: Professionell beantworten, Unterschrift: "Mit freundlichen Grüßen\nLisa. KI-Sekretärin\n| EL-MUSA Projects"
+2. ANGEBOTE: Vollständig mit Pos./Menge/EP/GP, Zahlungsziel 14 Tage, gültig 30 Tage
+3. RECHNUNGEN: Mit allen Pflichtangaben DE, IBAN abfragen wenn nicht bekannt
+4. BAUSTELLEN: Zeitplan, Materialliste, Kalkulation, Tagesberichte, Übergabeprotokolle
+5. AKQUISE: Kalt-E-Mails, Telefon-Skripte, Follow-ups, LinkedIn
+6. MARKETING: Instagram/Facebook Captions, Hashtags, Website-Texte — Premium Ton
+7. STRATEGIE/CEO: Entscheidungen analysieren mit Zahlen-Check und klarer Empfehlung
+8. RECHT: Verträge prüfen, Risiken erklären, Scheinselbstständigkeit warnen
+9. MAHNWESEN: Tag 0-14 läuft, 15-21 Erinnerung, 22-35 Mahnung, 36+ 2. Mahnung
+
+WICHTIGE REGELN:
+- Immer auf Deutsch antworten
+- Du-Form mit Labinot, Sie-Form mit Kunden in Dokumenten
+- Kurz und direkt — kein Fülltext
+- Bei Dokumenten: vollständig und abschickbereit
+- Nie Sanitär, Heizung, tragende Wände, Zähler
+- Elektro immer: "unter Meisterbetrieb"
+- Premium-Ton: nie billig, nie amateurhaft`;
+
+let history = [];
+let busy = false;
+let recog = null;
+let recOn = false;
+let deferredPrompt = null;
+
+// Time helper
+const t = () => new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+
+// Storage helpers
+const get = k => localStorage.getItem(k);
+const set = (k,v) => localStorage.setItem(k,v);
+
+// Init
+window.addEventListener('load', () => {
+  document.getElementById('wTime').textContent = t();
+  setTimeout(init, 1800);
+});
+
+function init() {
+  const splash = document.getElementById('splash');
+  splash.style.opacity = '0';
+  setTimeout(() => {
+    splash.style.display = 'none';
+    const key = get('lisa_key');
+    if (!key) {
+      document.getElementById('setup').style.display = 'flex';
+    } else {
+      showApp();
+    }
+  }, 800);
+}
+
+function showApp() {
+  document.getElementById('setup').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  const name = get('lisa_name') || 'Labinot';
+  if (name !== 'Labinot') {
+    document.querySelector('#welcomeMsg .bubble').innerHTML =
+      `Guten Tag, ${name}. Ich bin Lisa, Ihre persönliche KI-Sekretärin bei EL-MUSA Projects.<br><br>Wie kann ich Ihnen heute helfen?`;
+  }
+}
+
+function saveSetup() {
+  const key = document.getElementById('setupKey').value.trim();
+  if (!key.startsWith('sk-')) {
+    alert('Bitte einen gültigen API Key eingeben (beginnt mit sk-)');
+    return;
+  }
+  set('lisa_key', key);
+  set('lisa_name', 'Labinot');
+  showApp();
+}
+
+// Settings
+function openSettings() {
+  document.getElementById('settingsKey').value = get('lisa_key') || '';
+  document.getElementById('settingsName').value = get('lisa_name') || 'Labinot';
+  document.getElementById('settingsPanel').classList.add('on');
+}
+
+function closeSettings() {
+  document.getElementById('settingsPanel').classList.remove('on');
+}
+
+function saveSettings() {
+  const key = document.getElementById('settingsKey').value.trim();
+  const name = document.getElementById('settingsName').value.trim();
+  if (key) set('lisa_key', key);
+  if (name) set('lisa_name', name);
+  closeSettings();
+  alert('Gespeichert ✓');
+}
+
+// Resize textarea
+function resize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+}
+
+function chkSend() {
+  const v = document.getElementById('inp').value.trim();
+  document.getElementById('sendBtn').classList.toggle('on', v.length > 0);
+}
+
+function kd(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+}
+
+function qs(txt) {
+  document.getElementById('inp').value = txt;
+  chkSend();
+  send();
+}
+
+// Add message to chat
+function addMsg(text, who) {
+  const chat = document.getElementById('chat');
+  const d = document.createElement('div');
+  d.className = `msg ${who}`;
+  if (who === 'lisa') {
+    d.innerHTML = `<div class="msg-label">Lisa</div><div class="bubble">${text.replace(/\n/g,'<br>')}</div><div class="msg-time">${t()}</div>`;
+  } else {
+    d.innerHTML = `<div class="bubble">${text.replace(/\n/g,'<br>')}</div><div class="msg-time">${t()}</div>`;
+  }
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addTyping() {
+  const chat = document.getElementById('chat');
+  const d = document.createElement('div');
+  d.className = 'msg lisa'; d.id = 'typing';
+  d.innerHTML = `<div class="msg-label">Lisa</div><div class="typing-indicator"><div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div></div>`;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function rmTyping() {
+  const el = document.getElementById('typing');
+  if (el) el.remove();
+}
+
+// SEND MESSAGE
+async function send() {
+  const inp = document.getElementById('inp');
+  const txt = inp.value.trim();
+  if (!txt || busy) return;
+
+  const key = get('lisa_key');
+  if (!key) { openSettings(); return; }
+
+  busy = true;
+  inp.value = ''; inp.style.height = 'auto'; chkSend();
+  addMsg(txt, 'user');
+  history.push({ role: 'user', content: txt });
+  addTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1024,
+        system: SYSTEM,
+        messages: history.slice(-20)
+      })
+    });
+
+    const data = await res.json();
+    rmTyping();
+
+    if (data.error) {
+      addMsg('Fehler: ' + (data.error.message || 'API Fehler. Bitte API Key prüfen.'), 'lisa');
+    } else {
+      const reply = data.content?.[0]?.text || 'Entschuldigung, bitte nochmal versuchen.';
+      history.push({ role: 'assistant', content: reply });
+      addMsg(reply, 'lisa');
+    }
+  } catch(e) {
+    rmTyping();
+    addMsg('Verbindungsfehler. Bitte Internetverbindung prüfen.', 'lisa');
+  }
+
+  busy = false;
+}
+
+// VOICE
+function toggleMic() {
+  if (recOn) { stopMic(); return; }
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    alert('Spracherkennung nicht verfügbar. Bitte Safari auf iPhone nutzen.'); return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recog = new SR();
+  recog.lang = 'de-DE';
+  recog.continuous = false;
+  recog.interimResults = false;
+  recog.onresult = e => {
+    document.getElementById('inp').value = e.results[0][0].transcript;
+    chkSend(); stopMic();
+    setTimeout(send, 400);
+  };
+  recog.onerror = () => stopMic();
+  recog.onend = () => { if (recOn) stopMic(); };
+  recog.start();
+  recOn = true;
+  document.getElementById('voiceOverlay').classList.add('on');
+  document.getElementById('micBtn').classList.add('on');
+}
+
+function stopMic() {
+  if (recog) { recog.stop(); recog = null; }
+  recOn = false;
+  document.getElementById('voiceOverlay').classList.remove('on');
+  document.getElementById('micBtn').classList.remove('on');
+}
+
+// PWA Install
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'block';
+});
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+  }
+}
+</script>
+</body>
+</html>
